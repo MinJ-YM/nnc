@@ -1,16 +1,17 @@
-# Instructions
+# 使用说明（Instructions）
 
-1. Please make sure that the required data folder is available at the paths used by the script.
-You may generate the required data by running the python script
-```nodec_experiments/kuramoto/gen_parameters.py```.
+1. 请确认脚本使用的路径下存在所需的 `data` 目录。
+	你可以运行下列脚本生成所需数据：
+	`nodec_experiments/kuramoto/gen_parameters.py`
 
+2. 绘图脚本依赖训练结果。
+	请确保训练流程已经在绘图/表格脚本使用的路径处生成了结果文件。
+	使用默认路径运行：
+	`nodec_experiments/kuramoto/train.ipynb`
+	应当会在各目录所需位置生成绘图与表格脚本所需的结果。
 
-2. The plots use the training results.
-Please also make sure that a training proceedure has produced results in the corresponding paths used in plot and table scripts.
-Running ```nodec_experiments/kuramoto/train.ipynb``` with default paths is expected to generate at the requiered location for the plots and table scripts in each folder.
+3. 多样本评估相关的绘图还需要运行：
+	`nodec_experiments/kuramoto/multi_sample/evaluate_initial_states.ipynb`
 
-3. Multi sample evaluation plots also require:
-`nodec_experiments/kuramoto/multi_sample/evaluate_initial_states.ipynb`
-
-As neural network intialization is stochastic, please make sure that appropriate seeds are used or expect some variance to paper results.
+由于神经网络初始化具有随机性，请设置合适的随机种子，否则结果相对论文可能会有一定波动。
 

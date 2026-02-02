@@ -1,73 +1,80 @@
-# NNC: Neural Network Control 
+# NNC：神经网络控制（Neural Network Control）
 
-The `nnc` module aims to offer neural network controllers in pytorch, such as neural PIDs, Model Predictive control and other baselines.
+`nnc` 模块旨在提供基于 PyTorch 的神经网络控制器，例如神经 PID、模型预测控制（MPC）以及其他基线方法。
 
-## NODEC: Neural Ordinary Differential Equation Control
+## NODEC：神经常微分方程控制（Neural ODE Control）
 
-NODEC is a novel method that controls dynamical systems that describe the evolution and interactions of networked components.
-We refer to these components as state variables on a graph.
-A graph consists of nodes that are connected with edges.
-Each node is assigned a state variable value, and this value evolves through time according to some interaction rules that are described in the form of an 
-ordinary differential equation.
-External control signals may be applied to a subset of nodes to guide the evolution of the system towards a target state.
-The main idea is to use neural networks, and more specifically Neural ODEs to learn the aforementioned control signals in a non-supervised manner.
+NODEC 是一种用于控制动力系统的新方法，适用于描述**网络化组件**演化与相互作用的系统。
+我们将这些组件视为图（graph）上的状态变量。
 
-## Examples
+- 图由节点（nodes）与边（edges）组成。
+- 每个节点拥有一个状态变量，其随时间按照某些交互规则演化。
+- 这些交互规则通常用常微分方程（ODE）的形式给出。
+- 可以对一部分节点施加外部控制信号，引导系统朝目标状态演化。
 
-For now NNC and NODEC work only with pytorch, and we offer a very simple yet descriptive example on continuous time time-invariant dynamics, which can be found in:
-- `examples/ct_lti_small/small_example.ipynb` or `examples/ct_lti_small/small_example.ipynb`
-- [Google Collab](https://colab.research.google.com/github/asikist/nnc/blob/master/examples/ct_lti_small/small_example.ipynb)
+NODEC 的核心思想是使用神经网络（更具体地：Neural ODE）以**非监督（non-supervised）**方式学习上述控制信号。
 
-A comparison between adjoint-gradient-method (AGM) and NODEC for Kuramoto dynamics control can be found in ``nodec_experiments/multiplicative_kuramoto``.
+## 示例（Examples）
 
-The repository will be updated regularly with latest research work and applications.
-Our aim is to showcase the capabilities of NODEC, especially for high-dimensional non-linear dynamics.
+目前 NNC 与 NODEC 主要面向 PyTorch。
+我们提供了一个简单但具有代表性的连续时间、时不变（CT-LTI）动力学示例：
 
-## Requirements
-Requirements to run nnc and its examples.
+- `examples/ct_lti_small/small_example.ipynb`
+- [Google Colab](https://colab.research.google.com/github/asikist/nnc/blob/master/examples/ct_lti_small/small_example.ipynb)
 
-### Software:
+关于 Kuramoto 动力学控制中伴随梯度法（AGM, adjoint-gradient-method）与 NODEC 的对比，可参见：`nodec_experiments/multiplicative_kuramoto`。
 
-Module dependencies (`nnc/*`):
+本仓库会持续更新最新研究与应用。
+我们的目标是展示 NODEC 的能力，尤其是其在高维非线性动力系统上的表现。
+
+## 依赖（Requirements）
+
+运行 `nnc` 及其示例所需依赖如下。
+
+### 软件（Software）
+
+模块依赖（`nnc/*`）：
 - Python 3.6+
 - torch 1.4+
 - [torchdiffeq](https://github.com/rtqichen/torchdiffeq)
 - numpy 1.17.2+
-- scipy =1.3.1+
+- scipy 1.3.1+
 
-Example dependencies (`examples/*`):
+示例依赖（`examples/*`）：
 - plotly 4+
 - tqdm
 - pandas
 
-### Hardware
-We tested most our experiments on both CUDA and CPU.
-We advise using CUDA with more than 8GB of VRAM for training of NODEC.
+### 硬件（Hardware）
 
-## Project structure
-In code you may find 4 folders, and their contents are described as:
-- `nnc` the main neural network control module with utilities and baselines for neural network control.
-- `nodec_experiments` the folder containing the scripts that train and evaluate NODEC vs other baselines.
-- `test`: a folder with unit tests on some methods, which in the future will expand to achieve full coverage.
-- `examples`: a folder with small-scale examples, which aid in understanding how NODEC works.
-- `../data`: a folder that contains the parameter and result data used by the scripts in the `experiments` folder to generate plots, train or evaluate.
-- `../results`: a folder that contains the output of the scripts from `nodec_experiments` folder. In case you need to use data from the `results` folder please copy paste the date in the corresponding `data` folder or change the paths in the provided scripts.
+我们在 CUDA 与 CPU 上都测试了多数实验。
+如果要训练 NODEC，建议使用 VRAM 大于 8GB 的 CUDA GPU。
 
-## Further Notes
+## 项目结构（Project structure）
 
-As neural networks rely on stochastic initialization, results may vary compared to those described in our paper if a different weight initialization is used.
-Our current seed settings do not replicate exact results on different machines,
-but with a few runs it is possible to generate similar results to the paper.
-The seed setting will be further examined in the future.
+你会看到以下目录（及其含义）：
 
-For an overview of NODEC and its application to various dynamical systems, see
-our arXiv preprint [arXiv:2006.09773](https://arxiv.org/abs/2006.09773) (soon to appear in Physical Review Research) and our work on [AI Pontryagin](https://www.nature.com/articles/s41467-021-27590-0). 
+- `nnc`：主要的神经网络控制模块（含工具与基线控制器）。
+- `nodec_experiments`：训练与评估 NODEC（并与其他基线对比）的实验脚本。
+- `test`：部分方法的单元测试（未来会扩充覆盖率）。
+- `examples`：小规模示例，用于理解 NODEC 的工作方式。
+- `../data`：实验脚本所需的参数与结果数据（通常在另一个仓库/数据集提供）。
+- `../results`：`nodec_experiments` 脚本的输出目录。若需要使用 `results` 中的数据，请将其复制到相应的 `data` 目录或修改脚本中的路径。
 
-Data of the numerical experiments can be found at [IEEEDataPort](http://ieee-dataport.org/3452).
+## 进一步说明（Further Notes）
 
-These data contain pretrained models and evaluation results.
+由于神经网络权重初始化具有随机性，如果初始化方式不同，结果可能与论文描述存在差异。
+当前的随机种子设置无法保证在不同机器上完全复现相同数值结果，但多次运行通常可以得到与论文相近的结果。
+未来会进一步研究更稳定的复现实验设置。
 
-Please cite our work if this repository is useful for your research.
+关于 NODEC 及其在多种动力系统上的应用概览，可参考：
+
+- arXiv 预印本：[arXiv:2006.09773](https://arxiv.org/abs/2006.09773)
+- 以及我们的工作：[AI Pontryagin](https://www.nature.com/articles/s41467-021-27590-0)
+
+数值实验数据可在 [IEEEDataPort](http://ieee-dataport.org/3452) 获取，其中包含预训练模型与评估结果。
+
+如果本仓库对你的研究有帮助，请引用我们的工作：
 
 ```
 @article{asikis2020nnc,

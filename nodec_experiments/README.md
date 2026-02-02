@@ -1,49 +1,63 @@
-# Instructions
+# 使用说明（Instructions）
 
-In this folder you may find the experiments that use the nnc module to perform NODEC control and compare it with baselines on different dynamics and graphs.
-Pleae use the accompanied paper for more information.
+本目录包含使用 `nnc` 模块进行 NODEC 控制的实验脚本，并在不同动力学与图结构上与基线方法进行对比。
+更多细节请参考配套论文。
 
-## Existing Data
-Existing data for interactive plots based on the paper results are found under the folder `../../data/`, which is provided seperately in a different repository (it contains several GB of data):
+## 已有数据（Existing Data）
+
+基于论文结果的交互式绘图所需数据位于 `../../data/` 目录。
+该数据通常在另一个仓库/数据集单独提供（数据量可达数 GB）：
 
 https://ieee-dataport.org/documents/neural-ordinary-differential-equation-control-dynamics-graphs
 
-The data folder needs to be placed in the same directory as the git repository folder.
+请将 `data` 目录放在**与本 git 仓库同级**的路径下（即 `data` 与仓库目录是兄弟目录）。
 
-## Data Generation
-If the folder is empty then all the data and experiments should be repoducible by running the scripts in this folder.
-PLEASE MAKE SURE that path locations are aligned between scripts and also check whether the proper device is used when interacting with torch. Most python training scrips are cleaner and more explanatory versions of python scripts and have not been tested on CPU machines.
-The results are always generated insider a sibling folder to the repo folder, which can be found in relative path to this file: `../../results/`
+## 生成数据（Data Generation）
 
-### General Proceedure
-For generating data and running the plot scripts the following proceedure is implemented. The README.txt files found in the subfolders of this document parent contain more explicit instructions.
+如果对应文件夹为空，理论上可以通过运行本目录下的脚本复现实验与数据。
 
-0. Before you start, please make sure to install all modules found in `requirements.txt` in the root repository folder. After you may add the `nnc` module in the python path or perform a manual installation with `pip install .` at the repo root.
+请务必确认：
 
-1. Please make sure that the required data folder is available at the paths used by the script.
-You may generate the required data for dynamics and graph parametrization by running the python script
-```nodec_experiments/{experiment}/gen_parameters.py```.
+- 各脚本中的路径配置彼此一致（data/results 的相对路径要对齐）。
+- 使用 torch 训练时，设备（CPU/GPU）选择正确。
+- 许多训练脚本主要在 GPU 上使用；部分脚本未在纯 CPU 机器上完整测试。
 
-2. The plots may use the training and evaluation results.
-Running ```nodec_experiments/{experiments}/nodec_train.ipynb``` and ```nodec_experiments/{experiments}/nodec_train.ipynb```with default paths is expected to generate at the requiered location for the plots and table scripts in each folder.
+结果默认输出到仓库目录的兄弟目录中（相对于本文件）：`../../results/`。
 
-3. Sample evaluation is done across alla baseliens before running the plots that also require the following script to run:
-`nodec_experiments/{experiments}/eval_baselines.ipynb`.
+### 通用流程（General Procedure）
 
-4. Kuramoto and NODEC offer evaluations and training proceedure over one or more samples in accordance to the paper.
+下面给出通用的实验/出图流程。各子目录下的 README 会提供更具体说明。
 
-5. Extra scripts on experiments that did not produce good results may not be provide for the sake of space and brevity, e.g. RL-SAC. Still it may be trivial to adjust the existing scripts and parametrize them.
+0. 开始前请先安装根目录 `requirements.txt` 中的依赖。
+	然后将 `nnc` 加入 Python path，或在仓库根目录执行 `pip install .` 进行安装。
 
-5. Utility scripts also exist to offer dedicated helper functions or classes per dynamics:
-lease make sure that they are available in the python path when running experiments.
+1. 确认脚本所需的 `data` 目录已经放置在脚本使用的路径下。
+	动力学与图参数可通过运行：
+	`nodec_experiments/{experiment}/gen_parameters.py`
+	来生成。
 
-Reinforcement Learning requires some significant time to train.
-Evaluations and training of NODEC over many samples is also time consuming.
+2. 许多绘图脚本依赖训练/评估结果。
+	运行各目录下的 `nodec_train.ipynb`（按默认路径）应当会在对应位置生成绘图与表格脚本所需的结果文件。
 
-We request that you keep in mind always:
+3. 绘图前通常还需要在各基线方法上进行样本评估：
+	`nodec_experiments/{experiment}/eval_baselines.ipynb`
 
-As neural network intialization is stochastic, please make sure that appropriate seeds are used or expect some variance to paper results.
+4. Kuramoto 与 NODEC 在论文中包含单样本/多样本的训练与评估流程，请按论文与脚本说明运行。
 
-These scripts use plotly and orca or kaleido to generate static images. If you have trouble using those commands, please disable them. More on:
+5. 部分效果不佳或过于耗时的实验脚本可能未包含在仓库中（例如 RL-SAC）。
+	但通常可以在现有脚本基础上做较小改动进行扩展。
+
+6. 每种动力学还包含一些工具脚本（utilities），提供专用的 helper 函数或类。
+	运行实验前请确保它们在 Python path 中可被导入。
+
+强化学习（RL）训练通常耗时较长。
+NODEC 的多样本训练与评估也很耗时。
+
+请始终注意：
+
+由于神经网络初始化具有随机性，请设置合适的随机种子，否则结果相对论文可能存在一定波动。
+
+此外，这些脚本可能使用 plotly + orca/kaleido 导出静态图片。
+如果相关命令不可用，可先关闭导出功能。详见：
 
 https://plotly.com/python/static-image-export/
